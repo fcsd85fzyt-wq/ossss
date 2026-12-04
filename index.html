@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#354bb5"><title>OSS POS</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">OSS</div><div><b>OSS</b><small>POINT OF SALE</small></div></div>
+  <div class="status"><span class="dot"></span><span id="netText">Online</span></div>
+</header>
+<main>
+<section id="register" class="page active">
+  <div class="heading"><div><h1 data-en="New order" data-ar="طلب جديد">New order</h1><p data-en="Choose items to start a sale" data-ar="اختر المنتجات لبدء عملية بيع">Choose items to start a sale</p></div><button class="light" onclick="clearCart()" data-en="Clear" data-ar="مسح">Clear</button></div>
+  <input id="search" class="search" placeholder="Search products..." oninput="renderProducts()">
+  <div id="categoryTabs" class="tabs"></div>
+  <div class="subhead"><span data-en="PRODUCTS" data-ar="المنتجات">PRODUCTS</span><label><input type="checkbox" id="inOrder" onchange="renderProducts()"> <span data-en="In order" data-ar="الموجودة بالطلب">In order</span></label></div>
+  <div id="productGrid" class="product-list"></div>
+  <section class="cartbox">
+    <div class="carttitle"><b data-en="Current order" data-ar="الطلب الحالي">Current order</b><span id="cartCount">0 items</span></div>
+    <div id="cartItems" class="cart-items"><p class="muted">No items selected</p></div>
+    <div class="total"><small data-en="TOTAL" data-ar="المجموع"></small><strong id="total">0 LBP</strong></div>
+    <button class="primary full" onclick="checkout()" data-en="Complete sale" data-ar="إتمام البيع">Complete sale</button>
+  </section>
+</section>
+
+<section id="sales" class="page">
+ <div class="heading"><div><h1 data-en="Sales" data-ar="المبيعات">Sales</h1><p data-en="Your transaction history" data-ar="سجل عمليات البيع">Your transaction history</p></div></div>
+ <div class="stats"><div><small data-en="TODAY'S SALES" data-ar="مبيعات اليوم"></small><b id="todaySales">0</b></div><div><small data-en="TODAY'S PROFIT" data-ar="ربح اليوم"></small><b id="todayProfit">0</b></div></div>
+ <div id="salesList"></div>
+</section>
+
+<section id="insights" class="page">
+ <div class="heading"><div><h1 data-en="Insights" data-ar="الإحصائيات">Insights</h1><p data-en="Business performance" data-ar="أداء المحل">Business performance</p></div></div>
+ <div class="stats"><div><small data-en="TOTAL REVENUE" data-ar="إجمالي المبيعات"></small><b id="allRevenue">0</b></div><div><small data-en="TOTAL PROFIT" data-ar="إجمالي الربح"></small><b id="allProfit">0</b></div><div><small data-en="EXPENSES" data-ar="المصاريف"></small><b id="allExpenses">0</b></div><div><small data-en="PRODUCTS" data-ar="المنتجات"></small><b id="allProducts">0</b></div></div>
+ <h3 data-en="Top selling products" data-ar="الأكثر مبيعاً">Top selling products</h3><div id="topProducts"></div>
+ <h3 data-en="Sales records" data-ar="سجلات المبيعات">Sales records</h3><div id="insightSales"></div>
+ <h3 data-en="Expense records" data-ar="سجلات المصاريف">Expense records</h3><div id="insightExpenses"></div>
+</section>
+
+<section id="menu" class="page">
+ <div class="heading"><div><h1 data-en="Menu management" data-ar="إدارة المنيو">Menu management</h1><p data-en="Customize your products and prices" data-ar="أضف المنتجات وعدّل الأسعار">Customize your products and prices</p></div><button class="primary" onclick="openProduct()">+ <span data-en="Add" data-ar="إضافة">Add</span></button></div>
+ <h2 data-en="Categories" data-ar="التصنيفات">Categories</h2><div id="categoryList"></div>
+ <h2 data-en="Products" data-ar="المنتجات">Products</h2><div id="manageProducts"></div>
+ <h2 data-en="Daily expenses" data-ar="المصاريف اليومية">Daily expenses</h2>
+ <div class="inline-form"><input id="expenseName" placeholder="Expense name"><input id="expenseAmount" type="number" min="0" placeholder="Amount"><button class="primary" onclick="addExpense()" data-en="Add" data-ar="إضافة">Add</button></div>
+</section>
+
+<section id="settings" class="page">
+ <div class="heading"><div><h1 data-en="Settings" data-ar="الإعدادات">Settings</h1><p data-en="Manage your café system" data-ar="إدارة إعدادات المحل">Manage your café system</p></div></div>
+ <div class="setting"><label data-en="Shop name" data-ar="اسم المحل">Shop name</label><input id="shopName" value="Counter Café" onchange="saveShopName()"></div>
+ <div class="setting"><label data-en="Currency" data-ar="العملة">Currency</label><select id="currency" onchange="saveCurrency()"><option>LBP</option><option>USD</option></select></div>
+ <div class="setting"><label data-en="Language" data-ar="اللغة">Language</label><select id="language" onchange="setLanguage(this.value)"><option value="en">English</option><option value="ar">العربية</option></select></div>
+ <div class="setting"><label data-en="Add category" data-ar="إضافة تصنيف">Add category</label><div class="inline-form"><input id="newCategory" placeholder="Category name"><button class="primary" onclick="addCategory()" data-en="Add" data-ar="إضافة">Add</button></div></div>
+ <div class="setting"><label data-en="Backup data" data-ar="نسخة احتياطية">Backup data</label><div class="actions"><button class="light" onclick="exportData()" data-en="Export backup" data-ar="تصدير نسخة">Export backup</button><label class="light filebtn"><span data-en="Import backup" data-ar="استيراد نسخة">Import backup</span><input type="file" accept="application/json" onchange="importData(event)"></label></div></div>
+ <p class="note" data-en="Your data is saved on this device. Hosting makes the app accessible online; offline mode keeps working on this device." data-ar="بياناتك محفوظة على هذا الجهاز. الاستضافة تجعل التطبيق متاحاً عبر الإنترنت، ويستمر وضع عدم الاتصال على هذا الجهاز.">Your data is saved on this device. Hosting makes the app accessible online; offline mode keeps working on this device.</p>
+</section>
+</main>
+<nav class="bottom-nav">
+ <button class="nav active" onclick="showPage('register',this)"><span>▦</span><small data-en="Register" data-ar="الكاشير">Register</small></button>
+ <button class="nav" onclick="showPage('sales',this)"><span>▤</span><small data-en="Sales" data-ar="المبيعات">Sales</small></button>
+ <button class="nav" onclick="showPage('insights',this)"><span>▥</span><small data-en="Insights" data-ar="الإحصائيات">Insights</small></button>
+ <button class="nav" onclick="showPage('menu',this)"><span>▤</span><small data-en="Menu" data-ar="المنيو">Menu</small></button>
+ <button class="nav" onclick="showPage('settings',this)"><span>☷</span><small data-en="Settings" data-ar="الإعدادات">Settings</small></button>
+</nav>
+
+<dialog id="productDialog"><form method="dialog" id="productForm" onsubmit="saveProduct(event)">
+ <h2 id="dialogTitle">Add product</h2><input type="hidden" id="editId">
+ <label>Product name / اسم المنتج</label><input id="pName" required>
+ <label>Category / التصنيف</label><select id="pCategory"></select>
+ <div class="two"><div><label>Purchase price</label><input id="pCost" type="number" min="0" required></div><div><label>Sale price</label><input id="pPrice" type="number" min="0" required></div></div>
+ <label>Stock quantity</label><input id="pStock" type="number" min="0" value="0" required>
+ <div class="actions dialog-actions"><button type="button" id="deleteFromDialog" class="danger" onclick="deleteCurrentProduct()" hidden>Delete product / حذف المنتج</button><span class="action-spacer"></span><button type="button" class="light" onclick="closeProduct()">Cancel</button><button class="primary" type="submit">Save</button></div>
+ </form></dialog>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>

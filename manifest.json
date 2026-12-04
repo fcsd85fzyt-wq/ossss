@@ -1,0 +1,9 @@
+{
+  "name": "OSS POS",
+  "short_name": "OSS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fa",
+  "theme_color": "#354bb5",
+  "icons": []
+}
